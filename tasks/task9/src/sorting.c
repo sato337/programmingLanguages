@@ -1,5 +1,10 @@
 #include "sorting.h"
 
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
 
 void quickSort(int *array, int size, int (*comp)(int, int)) {
     if (size < 2) return;
