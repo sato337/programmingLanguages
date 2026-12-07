@@ -1,40 +1,37 @@
-#include <string.h>
 #include "sorting.h"
 
+// Простой обмен двух чисел
 static void swap(int *a, int *b) {
     int temp = *a;
     *a = *b;
     *b = temp;
 }
 
-// Рекурсивная реализация быстрой сортировки (Схема Ломуто)
-static void quickSortRecursive(char *base, size_t num, size_t size, 
-                               int (*comp)(const void *, const void *)) {
-    if (num < 2) return;
+// Рекурсивная быстрая сортировка (Схема Ломуто)
+static void quickSortRecursive(int *array, int size, int (*comp)(int, int)) {
+    if (size < 2) return;
 
-    // Копируем опорный элемент (последний) в буфер, 
-    // чтобы свопы не изменили его значение
-    char pivot[size];
-    memcpy(pivot, base + (num - 1) * size, size);
+    // Опорный элемент — последний
+    int pivot = array[size - 1];
+    int i = 0;
 
-    size_t i = 0;
-    for (size_t j = 0; j < num - 1; j++) {
-        // Если текущий элемент меньше опорного, меняем его местами с i
-        if (comp(base + j * size, pivot) < 0) {
-            swap(base + i * size, base + j * size, size);
+    for (int j = 0; j < size - 1; j++) {
+        // Если текущий элемент меньше опорного
+        if (comp(array[j], pivot) < 0) {
+            swap(&array[i], &array[j]);
             i++;
         }
     }
     
-    // Ставим опорный элемент на его законное место (между меньшими и большими)
-    swap(base + i * size, base + (num - 1) * size, size);
+    // Ставим опорный элемент на его место
+    swap(&array[i], &array[size - 1]);
 
     // Рекурсивные вызовы для левой и правой частей
-    quickSortRecursive(base, i, size, comp);
-    quickSortRecursive(base + (i + 1) * size, num - i - 1, size, comp);
+    quickSortRecursive(array, i, comp);
+    quickSortRecursive(array + i + 1, size - i - 1, comp);
 }
 
-void quickSort(void *base, size_t num, size_t size, 
-               int (*comp)(const void *, const void *)) {
-    quickSortRecursive((char *)base, num, size, comp);
+// Обертка (точка входа)
+void quickSort(int *array, int size, int (*comp)(int, int)) {
+    quickSortRecursive(array, size, comp);
 }
