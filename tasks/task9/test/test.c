@@ -10,7 +10,7 @@ int main(void) {
     int size = sizeof(arr) / sizeof(arr[0]);
 
     // Тест 1: Быстрая сортировка
-    quickSort(arr, size, sizeof(int), intComparator);
+    quickSort(arr, size, compareInts);
     int expected[] = {1, 2, 5, 5, 6, 9};
     int sortPassed = 1;
     for (int i = 0; i < size; i++) {
