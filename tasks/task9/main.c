@@ -35,7 +35,7 @@ int main(int argc, char *argv[]) {
 
     // б) Сортировка (QuickSort)
     start = clock();
-    quickSort(arr, n, sizeof(int), intComparator);
+    quickSort(arr, n, compareInts);
     end = clock();
     printf("QuickSort time: %f sec\n", getElapsedTime(start, end));
 
