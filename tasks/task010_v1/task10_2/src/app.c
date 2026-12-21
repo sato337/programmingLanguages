@@ -3,9 +3,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <wchar.h>
-#include <wctype.h>
 
-static char *readAllFile(const char *filename, int *outSize) {
+static char *readAllFile(char *filename, int *outSize) {
 	FILE *file = fopen(filename, "rb");
 	if (file == NULL) {
 		return NULL;
@@ -32,7 +31,7 @@ static char *readAllFile(const char *filename, int *outSize) {
 	return buffer;
 }
 
-int processFile(const char *filename) {
+int processFile(char *filename) {
 	int byteCount = 0;
 	char *bytes = readAllFile(filename, &byteCount);
 	if (bytes == NULL) {
@@ -40,17 +39,10 @@ int processFile(const char *filename) {
 		return 1;
 	}
 
-	wchar_t *wide = malloc(sizeof(wchar_t) * ((size_t)byteCount + 1));
-	if (wide == NULL) {
-		free(bytes);
-		fprintf(stderr, "Out of memory\n");
-		return 1;
-	}
-
-	size_t wideCount = mbstowcs(wide, bytes, (size_t)byteCount + 1);
+	wchar_t wide[512];
+	size_t wideCount = mbstowcs(wide, bytes, 511);
 	free(bytes);
 	if (wideCount == (size_t)-1) {
-		free(wide);
 		fprintf(stderr, "Invalid UTF-8\n");
 		return 1;
 	}
@@ -61,7 +53,5 @@ int processFile(const char *filename) {
 	sortTrigrams(&stat);
 	printTopTrigrams(&stat, 10);
 
-	freeTrigramStat(&stat);
-	free(wide);
 	return 0;
 }
