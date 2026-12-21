@@ -35,7 +35,7 @@ int processFile(char *filename) {
 	int byteCount = 0;
 	char *bytes = readAllFile(filename, &byteCount);
 	if (bytes == NULL) {
-		fprintf(stderr, "Cannot open %s\n", filename);
+		printf("Cannot open %s\n", filename);
 		return 1;
 	}
 
@@ -43,7 +43,7 @@ int processFile(char *filename) {
 	size_t wideCount = mbstowcs(wide, bytes, 511);
 	free(bytes);
 	if (wideCount == (size_t)-1) {
-		fprintf(stderr, "Invalid UTF-8\n");
+		printf("Invalid UTF-8\n");
 		return 1;
 	}
 
