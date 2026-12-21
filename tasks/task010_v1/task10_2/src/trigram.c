@@ -78,7 +78,7 @@ void printTopTrigrams(TrigramStat *stat, int limit) {
 
 	for (int i = 0; i < toPrint; i++) {
 		Trigram *item = &stat->items[i];
-		fprintf(stdout, "%d) %ls %d %.0f%%\n",
-		        i + 1, item->letters, item->count, item->percent);
+		printf("%d) %ls %d %.0f%%\n",
+		       i + 1, item->letters, item->count, item->percent);
 	}
 }
